@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>E01 한끼톡 스플래시</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(fonts/Pretendard-Bold.woff2);font-weight:700}
+@font-face{font-family:P;src:url(fonts/Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(fonts/Pretendard-Black.woff2);font-weight:900}
+@font-face{font-family:G;src:url(fonts/Galmuri11.woff2);font-weight:400}
+@font-face{font-family:G;src:url(fonts/Galmuri11-Bold.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E9E4DD;font-family:P,sans-serif;display:flex;gap:48px;padding:48px;align-items:flex-start}
+.screen{width:390px;height:844px;position:relative;overflow:hidden;flex:none}
+
+/* status bar (OS 영역) */
+.sb{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 36px;font:600 16px P;letter-spacing:-.2px}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px}
+
+/* ---------- A ---------- */
+.a{background:#F6EEE3;color:#2A1D16}
+.a::before{content:"";position:absolute;left:50%;top:330px;width:560px;height:560px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,250,242,1) 0%,rgba(255,250,242,0) 62%)}
+.a .sb{color:#2A1D16}.a .home{background:#2A1D16}
+.a .art{position:absolute;left:50%;top:330px;transform:translate(-50%,-50%)}
+.a .brand{position:absolute;top:478px;left:0;right:0;text-align:center}
+.a .logo{display:inline-flex;align-items:center;gap:9px;font:900 40px/1 P;letter-spacing:-1.6px;color:#2A1D16}
+.a .logo .mk{width:34px;height:34px}
+.a .slogan{margin-top:16px;font:600 17px/1 P;letter-spacing:-.4px;color:#5B4A3F}
+.a .pill{margin-top:14px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 15px 0 12px;border-radius:16px;background:#E2502F;color:#FFF7EE;font:700 14px/1 P;letter-spacing:-.3px}
+.a .pill b{font-weight:900;font-size:15px}
+.a .pill .dot{width:16px;height:16px}
+.a .foot{position:absolute;bottom:52px;left:0;right:0;text-align:center;font:500 11px P;letter-spacing:.2px;color:#AD9C8E}
+
+/* ---------- B ---------- */
+.b{background:#F7F0E6;color:#1C1714}
+.b .sb{color:#1C1714}.b .home{background:#1C1714}
+.b canvas{position:absolute;image-rendering:pixelated}
+.b .brand{position:absolute;top:478px;left:0;right:0;text-align:center}
+.b .logo{display:inline-flex;align-items:center;gap:10px;font:700 33px/1 G;letter-spacing:0;color:#1C1714}
+.b .slogan{margin-top:17px;font:600 16px/1 P;letter-spacing:-.4px;color:#5A4B42}
+.b .pill{margin-top:14px;display:inline-block;position:relative;height:30px;padding:0 14px;background:#E2502F;color:#FFF7EE;font:700 14px/30px G;
+  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.b .foot{position:absolute;bottom:52px;left:0;right:0;text-align:center;font:400 11px G;color:#AE9F92}
+</style>
+</head>
+<body>
+
+<!-- ================= A : 오리지널 ================= -->
+<div class="screen a" id="A">
+  <div class="sb"><span>9:41</span><span class="ic">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.4 10.8.4 8 .4S2.7 1.4.8 3.3L2 4.6c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3C11.4 4.7 9.8 4 8 4s-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>
+  </span></div>
+
+  <svg class="art" width="300" height="300" viewBox="0 0 300 300">
+    <defs>
+      <clipPath id="cc"><circle cx="150" cy="150" r="112"/></clipPath>
+    </defs>
+    <!-- 바탕 원 -->
+    <circle cx="150" cy="150" r="112" fill="#F2D9C4"/>
+    <g clip-path="url(#cc)">
+      <circle cx="150" cy="150" r="88" fill="#F6E2D0"/>
+    </g>
+    <!-- 반짝이 -->
+    <g fill="#E9A63A">
+      <path d="M64 92l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+      <path d="M236 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+      <path d="M248 186l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z"/>
+    </g>
+    <circle cx="86" cy="206" r="3" fill="#E2502F" opacity=".5"/>
+    <circle cx="222" cy="112" r="2.5" fill="#E2502F" opacity=".5"/>
+    <!-- 김 -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".95">
+      <path d="M112 104c-8-10 8-16 0-28"/>
+      <path d="M190 104c-8-10 8-16 0-28"/>
+    </g>
+    <!-- 그림자 -->
+    <ellipse cx="150" cy="230" rx="62" ry="7" fill="#D9B79C" opacity=".7"/>
+    <!-- 그릇 몸통 -->
+    <path d="M84 158h132c0 38-28 66-66 66s-66-28-66-66Z" fill="#E2502F"/>
+    <path d="M84 158h132c-1 6-2 11-4 16H88c-2-5-3-10-4-16Z" fill="#C93F22"/>
+    <rect x="124" y="218" width="52" height="12" rx="4" fill="#C93F22"/>
+    <!-- 뚜껑 -->
+    <path d="M86 158c0-34 29-56 64-56s64 22 64 56Z" fill="#EE6B45"/>
+    <path d="M104 132c8-12 22-20 38-22" fill="none" stroke="#FFB79C" stroke-width="5" stroke-linecap="round"/>
+    <rect x="80" y="153" width="140" height="9" rx="4.5" fill="#FFF6EC"/>
+    <!-- 리본 세로 띠 -->
+    <path d="M141 102.6c3-.4 6-.6 9-.6s6 .2 9 .6V224.5c-3 .3-6 .5-9 .5s-6-.2-9-.5Z" fill="#F2B544"/>
+    <path d="M141 153h18v9h-18z" fill="#E09C2A"/>
+    <!-- 리본 매듭 -->
+    <g>
+      <path d="M150 100c-6-16-30-24-34-12-4 13 20 16 34 12Z" fill="#F2B544"/>
+      <path d="M150 100c6-16 30-24 34-12 4 13-20 16-34 12Z" fill="#F2B544"/>
+      <path d="M146 101l-12 22 8-1 4 7 6-27Z" fill="#E09C2A"/>
+      <path d="M154 101l12 22-8-1-4 7-6-27Z" fill="#E09C2A"/>
+      <rect x="143" y="93" width="14" height="14" rx="5" fill="#E09C2A"/>
+    </g>
+  </svg>
+
+  <div class="brand">
+    <div class="logo">
+      <svg class="mk" viewBox="0 0 34 34"><path d="M17 2C8.7 2 2 7.9 2 15.2c0 4.5 2.5 8.4 6.3 10.8L7 32l7.2-3.9c.9.2 1.8.3 2.8.3 8.3 0 15-5.9 15-13.2S25.3 2 17 2Z" fill="#E2502F"/><path d="M9.5 14.5h15c0 4.2-3.4 7.4-7.5 7.4s-7.5-3.2-7.5-7.4Z" fill="#FFF6EC"/><path d="M14 12c-1.4-1.6 1.4-2.6 0-4.4M20 12c-1.4-1.6 1.4-2.6 0-4.4" stroke="#FFF6EC" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      한끼톡
+    </div>
+    <div class="slogan">오늘 저녁도 한끼톡</div>
+    <div class="pill">
+      <svg class="dot" viewBox="0 0 16 16"><path d="M8 1l1.8 4.6L14.6 6l-3.7 3.1L12 14 8 11.3 4 14l1.1-4.9L1.4 6l4.8-.4Z" fill="#FFD27A"/></svg>
+      연말엔 배달비 <b>0원</b>
+    </div>
+  </div>
+  <div class="foot">© 한끼톡</div>
+  <div class="home"></div>
+</div>
+
+<!-- ================= B : 픽셀 토끼 ================= -->
+<div class="screen b" id="B">
+  <canvas id="snow" width="390" height="844" style="left:0;top:0;width:390px;height:844px"></canvas>
+  <div class="sb"><span>9:41</span><span class="ic">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.4 10.8.4 8 .4S2.7 1.4.8 3.3L2 4.6c1.6-1.5 3.7-2.4 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3C11.4 4.7 9.8 4 8 4s-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>
+  </span></div>
+
+  <canvas id="art"></canvas>
+
+  <div class="brand">
+    <div class="logo"><canvas id="mark" style="position:static"></canvas>한끼톡</div>
+    <div class="slogan">오늘 저녁도 한끼톡</div>
+    <div class="pill">연말엔 배달비 0원</div>
+  </div>
+  <div class="foot">© 한끼톡</div>
+  <div class="home"></div>
+</div>
+
+<script>
+// ---- 픽셀 렌더러 ----
+function draw(cv, rows, pal, s, cx, cy){
+  const h=rows.length, w=Math.max(...rows.map(r=>r.length));
+  cv.width=w*s; cv.height=h*s; cv.style.width=w*s+'px'; cv.style.height=h*s+'px';
+  if(cx!==undefined){cv.style.left=(cx-w*s/2)+'px'; cv.style.top=(cy-h*s/2)+'px';}
+  const g=cv.getContext('2d');
+  rows.forEach((r,y)=>[...r].forEach((c,x)=>{ if(pal[c]){g.fillStyle=pal[c]; g.fillRect(x*s,y*s,s,s);} }));
+}
+const pal={
+  '#':'#1C1714', 'w':'#FFFFFF', 'p':'#F4A9B8',
+  'R':'#E2502F', 'r':'#C23E22', 'o':'#F07A55',
+  'C':'#FFF6EC', 'Y':'#F2B544', 'y':'#D9952A',
+  'k':'#F2D9C4', 'K':'#F7E4D3', 's':'#FFFFFF'
+};
+// 픽셀 원(배경) + 토끼 + 그릇 — 32 x 32 grid
+const N=32, grid=Array.from({length:N},()=>Array(N).fill('.'));
+const put=(x,y,c)=>{ if(x>=0&&y>=0&&x<N&&y<N) grid[y][x]=c; };
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const d=Math.hypot(x+.5-N/2,y+.5-N/2);
+  if(d<N/2) put(x,y,'k');
+  if(d<N/2-3) put(x,y,'K');
+}
+function stamp(rows,ox,oy){rows.forEach((r,y)=>[...r].forEach((c,x)=>{ if(c!=='.') put(ox+x,oy+y,c); }));}
+// 김(steam)
+stamp(['.s...s','s...s.','.s...s'],5,3);
+// 토끼 (18 wide) — 늘어진 귀가 그릇 앞으로 걸침
+const bunny=[
+ '......######......',
+ '....##########....',
+ '..##############..',
+ '.###.########.###.',
+ '####.#w####w#.####',
+ '####.#w####w#.####',
+ '####.p######p.####',
+ '###..########..###',
+];
+stamp(bunny,7,6);
+// 리본 (귀 위)
+stamp(['YY.YY','YyyyY','YY.YY'],19,5);
+// 그릇
+stamp([
+ 'CCCCCCCCCCCCCCCCCCCCCCCC',
+ 'RRRRRRRRRRRRRRRRRRRRRRRR',
+ '.RoRRRRRRRRRRRRRRRRRRRR.',
+ '.RoRRRRCRRRRRCRRRRRCRRR.',
+ '..RRRRCCCRRRCCCRRRCCCR..',
+ '..RRRRRCRRRRRCRRRRRCRR..',
+ '...RRRRRRRRRRRRRRRRRRR..',
+ '....rrrrrrrrrrrrrrrrr...',
+ '........rrrrrrrr........',
+],4,14);
+// 귀 끝이 그릇 바깥쪽으로 늘어짐
+stamp(['###','###','.##'],7,14); stamp(['###','###','##.'],22,14);
+// 반짝이
+const spark=['.Y.','YYY','.Y.'];
+stamp(spark,4,9); stamp(spark,26,8); stamp(spark,26,24);
+put(6,25,'R'); put(23,4,'R');
+draw(document.getElementById('art'), grid.map(r=>r.join('')), pal, 7, 195, 330);
+
+// 로고 마크: 미니 픽셀 토끼 얼굴
+draw(document.getElementById('mark'),[
+ '....####....',
+ '..########..',
+ '.##########.',
+ '###.w##w.###',
+ '###.p##p.###',
+ '##..####..##',
+ '##........##',
+], pal, 4);
+
+// 픽셀 눈송이
+(function(){
+  const g=document.getElementById('snow').getContext('2d');
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<90;i++){
+    const x=Math.floor(rnd()*97)*4, y=Math.floor(rnd()*211)*4;
+    if(y<56||y>800) continue;
+    if(Math.hypot(x-195,y-330)<130) continue;
+    if(y>460&&y<600&&x>70&&x<320) continue;
+    g.fillStyle= rnd()<.25 ? '#F2C9A8' : '#E9DCCB';
+    const big=rnd()<.3; g.fillRect(x,y,4,4);
+    if(big){g.fillRect(x-4,y,4,4);g.fillRect(x+4,y,4,4);g.fillRect(x,y-4,4,4);g.fillRect(x,y+4,4,4);}
+  }
+})();
+</script>
+</body>
+</html>
