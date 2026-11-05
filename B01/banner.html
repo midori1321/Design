@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>미도리 채널 배너</title>
+<style>
+@font-face{font-family:P;src:url(../E01/fonts/Pretendard-Medium.woff2);font-weight:500}
+@font-face{font-family:P;src:url(../E01/fonts/Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../E01/fonts/Pretendard-ExtraBold.woff2);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd;font-family:P,sans-serif}
+/* YouTube 배너 2560x1440, 모든 기기 안전영역 1546x423 */
+.bn{width:2560px;height:1440px;position:relative;overflow:hidden}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;justify-content:center;gap:44px}
+.mk{width:150px;height:150px;flex:none}
+.txt{display:flex;flex-direction:column;gap:18px}
+.name{font:800 156px/1 P;letter-spacing:-6px}
+.sub{font:600 38px/1 P;letter-spacing:-.6px;padding-left:6px}
+.blob{position:absolute;border-radius:50%}
+
+/* A: 라이트 민트 */
+.a{background:#EAF4EC;color:#1D4A37}
+.a .sub{color:#4E8A6C}
+.a .b1{width:1100px;height:1100px;left:-380px;top:-520px;background:#D7EBDC}
+.a .b2{width:900px;height:900px;right:-300px;bottom:-460px;background:#CFE6D5}
+.a .dot{background:#5DB37E}
+
+/* B: 딥 그린 */
+.b{background:#1F5A42;color:#F4F1E6}
+.b .sub{color:#A9D6B6}
+.b .b1{width:1100px;height:1100px;left:-380px;top:-520px;background:#246548}
+.b .b2{width:900px;height:900px;right:-300px;bottom:-460px;background:#286C4E}
+.b .dot{background:#8FD3A4}
+.dot{position:absolute;border-radius:50%}
+</style>
+</head>
+<body>
+<script>
+const mark=(leaf,vein)=>`<svg class="mk" viewBox="0 0 100 100">
+  <path d="M18 82C14 46 38 18 84 16c2 46-22 70-58 70-3 0-6-1-8-4Z" fill="${leaf}"/>
+  <path d="M24 78C40 58 54 44 70 32" fill="none" stroke="${vein}" stroke-width="6" stroke-linecap="round"/>
+</svg>`;
+const banner=(cls,leaf,vein)=>`<div class="bn ${cls}" id="${cls.toUpperCase()}">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="dot" style="width:22px;height:22px;left:640px;top:470px"></div>
+  <div class="dot" style="width:14px;height:14px;left:1930px;top:960px;opacity:.7"></div>
+  <div class="dot" style="width:10px;height:10px;left:1990px;top:520px;opacity:.5"></div>
+  <div class="safe">${mark(leaf,vein)}
+    <div class="txt"><div class="name">midori</div><div class="sub">미도리 채널</div></div>
+  </div>
+</div>`;
+document.body.innerHTML=banner('a','#3FA266','#EAF4EC')+banner('b','#8FD3A4','#1F5A42');
+</script>
+</body>
+</html>
