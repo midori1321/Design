@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>뉴턴 계산기 · 결(缺)</title>
+<meta name="claude:search" content="무엇을 벨지 입력하면 그 대가로 부러지는 뼈와 날짜를 골절 기록 형식으로 출력하는 계산기 페이지. 같은 입력은 늘 같은 부위가 나오고, 기록은 아래에 줄줄이 쌓여 다음 방문에도 남는다. 입력할 때마다 유리에 금이 가듯 가는 선이 번진다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/gyeol.css">
+<style>
+.epi{font:400 17px/1.9 var(--serif);color:var(--chalk2);margin:0 0 4.4em}
+.cut{position:relative}
+.cut label{display:block;font:500 15px/1.6 var(--sans);margin-bottom:12px}
+.cut .row{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px}
+.cut input{height:50px;background:rgba(236,235,230,.03);border:1px solid rgba(236,235,230,.22);color:var(--chalk);font:400 17px/1 var(--serif);padding:0 14px}
+.cut input:focus{outline:none;border-color:rgba(168,230,214,.6)}
+.cut button{height:50px;background:none;border:1px solid rgba(236,235,230,.28);border-left-width:2px;color:var(--chalk);cursor:pointer;display:grid;place-items:center}
+.cut button:hover{border-color:rgba(236,235,230,.6)}
+.cut svg.ic{width:18px;height:18px}
+.cracks{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#tmp{min-height:1.9em;margin:1.6em 0 0;font:400 16px/1.9 var(--sans);color:var(--chalk2)}
+.chart{margin-top:3.6em;font:400 15px/1.9 var(--sans)}
+.chart h2{font:500 13px/1 var(--sans);color:var(--chalk3);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(236,235,230,.14)}
+.chart ol{list-style:none;margin:0;padding:0}
+.chart li{padding:7px 0;border-bottom:1px solid rgba(236,235,230,.06);font-variant-numeric:tabular-nums}
+.chart li.new{animation:in .6s ease both}
+@keyframes in{from{opacity:0}}
+.wish{margin:9em 0 0;font:400 13px/1 var(--mono);letter-spacing:-.04em;color:rgba(236,235,230,.28)}
+</style>
+</head>
+<body data-floor="8">
+<main class="page">
+  <div class="col">
+    <p class="floor-tag"><b>8</b>뉴턴 계산기</p>
+    <p class="epi">벽을 치면 벽도 나를 친다. 나한테는 그 법칙이 유난히 성실하다.</p>
+
+    <form class="cut" id="cut" autocomplete="off">
+      <label for="what">무엇을 베겠습니까.</label>
+      <div class="row">
+        <input id="what" type="text" maxlength="60">
+        <!-- TODO: 작가 확인 — 버튼 문구. 지금은 자를 그은 선 모양만 둔다 -->
+        <button type="submit" aria-label="베기"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 15L16 3" stroke="currentColor" stroke-width="1.3"/></svg></button>
+      </div>
+      <div class="cracks" id="cracks"></div>
+    </form>
+    <p id="tmp" aria-live="polite"></p>
+
+    <section class="chart">
+      <h2>골절 기록</h2>
+      <ol id="chart"></ol>
+    </section>
+
+    <p class="wish">안아프면좋겠다。</p>
+  </div>
+</main>
+<script src="assets/js/gyeol.js"></script>
+<script>
+{
+  const PARTS = ['오른팔','왼팔','오른손 손목','왼손 손목','오른손 약지','왼손 엄지','왼손 검지, 중지','오른손 손등 셋','왼쪽 갈비 둘','왼쪽 정강이','왼쪽 발목','오른팔 어깨부터 손목까지'];
+  const chart = document.getElementById('chart'), tmp = document.getElementById('tmp'), inp = document.getElementById('what');
+  const cracks = document.getElementById('cracks');
+  let recs = G.get('newton', []);
+  if (!Array.isArray(recs)) recs = [];
+
+  const li = (t, fresh) => { const e = document.createElement('li'); e.textContent = t; if (fresh) e.className = 'new'; chart.appendChild(e); };
+  recs.forEach(t => li(t));
+
+  const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()); };
+  const add = t => { recs.push(t); G.set('newton', recs); li(t, true); };
+  let counting = 0;
+
+  document.getElementById('cut').addEventListener('submit', e => {
+    e.preventDefault();
+    const raw = inp.value, word = raw.replace(/\s+/g, '');
+    tmp.textContent = ''; clearTimeout(counting);
+
+    if (word === '모란' || word === '모란이'){ inp.value = ''; return; }
+    if (word === '하늘'){ add('없음. 하늘은 결이 없다.'); return; }
+    if (word === '4' || word === '넷'){
+      const seq = ['하나.', '둘.', '셋.'];
+      if (G.rm){ tmp.textContent = seq.join(' '); return; }
+      let i = 0;
+      const step = () => { tmp.textContent = seq.slice(0, ++i).join(' '); if (i < seq.length) counting = setTimeout(step, 700); };
+      step(); return;
+    }
+    if (!word){ add('모름.'); return; }
+
+    const part = PARTS[G.hash(word) % PARTS.length];
+    add(today() + ' ' + part + '. ' + word + '.');
+    const r = inp.getBoundingClientRect(), f = cracks.getBoundingClientRect();
+    const seed = G.hash(word);
+    G.crack(cracks, r.left - f.left + 24 + (seed % 1000) / 1000 * (r.width - 48), r.top - f.top + r.height / 2, seed, 70);
+  });
+}
+</script>
+</body>
+</html>

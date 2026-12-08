@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사람들 · 결(缺)</title>
+<meta name="claude:search" content="장편소설 《결(缺)》의 인물 페이지. 유도화, 모란, 한소원, 시온 네 사람을 그림과 짧은 소개, 대사로 보여주며, 인물마다 잡지처럼 다른 배치를 쓴다. 맨 아래에 그 밖의 사람들을 한 줄씩 적은 목록이 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/gyeol.css">
+<style>
+body{background:#111115}
+.people{padding:clamp(88px,14vh,150px) max(5vw,20px) 160px;max-width:1180px;margin:0 auto}
+.people .floor-tag{max-width:31em;margin-inline:auto}
+.who{display:grid;gap:clamp(28px,5vw,72px);margin:0 0 clamp(120px,18vh,200px);align-items:start}
+.who h2{font:400 clamp(30px,3.6vw,40px)/1.05 var(--serif);margin:0 0 12px}
+.who .sub{font:400 14px/1.6 var(--sans);color:var(--chalk3);margin:0 0 2em}
+.who .txt p{margin:0 0 1.2em}
+.lines{margin:2.4em 0 0;padding:0;list-style:none;font:400 20px/1.7 var(--serif)}
+.lines li{margin:0 0 .55em}
+.shot{position:relative}
+.shot img{width:100%;height:auto}
+.shade img{box-shadow:0 26px 46px -22px rgba(0,0,0,.9),0 6px 16px -8px rgba(0,0,0,.6)}
+
+/* 유도화: 그림 왼쪽, 남색 판이 어긋나 깔림 */
+.dohwa{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.dohwa .shot::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:var(--navy);opacity:.55}
+.dohwa .shot picture{position:relative;display:block}
+.dohwa .txt{padding-top:6vh;max-width:28em}
+
+/* 모란: 글 왼쪽, 작은 그림이 오른쪽 아래로 내려가 있다. 그림자 없음 */
+.moran{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.moran .txt{max-width:28em;justify-self:end}
+.moran .shot{margin-top:18vh;max-width:380px}
+.moran .lines{letter-spacing:-.02em}
+.moran .lines b{font-weight:400;color:var(--moran)}
+
+/* 한소원: 그림이 위에, 넓게 */
+.sowon{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:900px;margin-inline:auto}
+.sowon .shot{grid-column:1/-1}
+.sowon .shot img{aspect-ratio:16/9;object-fit:cover;object-position:50% 34%}
+.sowon .shot::after{content:"";position:absolute;right:28px;top:-9px;width:86px;height:22px;background:var(--lemon);opacity:.72;transform:rotate(3deg)}
+.sowon h2{position:relative;top:2px}
+.sowon .lines{margin-top:0;padding-top:4.6em}
+
+/* 시온: 크게, 조금 흐리게 */
+.sion{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.sion .shot img{filter:blur(.4px);transition:filter .5s ease .16s}
+.sion .shot:hover img,.sion .shot.clear img{filter:none}
+.sion .txt{padding-top:30vh}
+.sion .lines{border-left:1px solid var(--water);padding-left:18px}
+
+.others{max-width:31em;margin:0 auto;font:400 15px/1.8 var(--sans)}
+.others h2{font:400 15px/1 var(--sans);color:var(--chalk3);margin:0 0 28px}
+.others dl{margin:0}
+.others dt{font-weight:600;color:var(--chalk)}
+.others dd{margin:0 0 18px;color:var(--chalk2)}
+
+@media (max-width:760px){
+  .dohwa,.moran,.sowon,.sion{grid-template-columns:minmax(0,1fr)}
+  .moran .shot{margin-top:0;order:-1;max-width:72%;justify-self:end}
+  .moran .txt{justify-self:start}
+  .dohwa .txt,.sion .txt{padding-top:0}
+  .sowon .lines{padding-top:0}
+  .lines{font-size:19px}
+}
+</style>
+</head>
+<body data-floor="3">
+<main class="people">
+  <p class="floor-tag"><b>3</b>사람들</p>
+
+  <section class="who dohwa">
+    <div class="shot shade" data-gyeol-zone="7">
+      <picture><source srcset="assets/img/IMG_3942.webp" type="image/webp"><img src="assets/img/IMG_3942.png" alt="유도화" width="960" height="960"></picture>
+    </div>
+    <div class="txt">
+      <h2>유도화</h2>
+      <p class="sub">열일곱. 고등학교 2학년.</p>
+      <p>결이 보인다. 끄는 스위치는 없다. 벤 만큼 정확히 뼈로 돌아온다. 다행히 빨리 붙는다. 아픈 건 그대로다.</p>
+      <p>신 걸 좋아한다. 레몬 사탕을 늘 주머니에 넣고 다닌다. 동묘에서 옷을 산다. 아빠한테는 계단 네 칸에서 넘어졌다고 한다.</p>
+      <ul class="lines">
+        <li>자는 선 긋는 물건이야.</li>
+        <li>선을 그으면 닫히기도 해.</li>
+        <li>너네 집.</li>
+        <li>익숙해지는 건 아픈 와중에 말을 이어가는 요령뿐이다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="who moran">
+    <div class="txt">
+      <h2>모란</h2>
+      <p class="sub">도화와 소원의 친구였다.</p>
+      <p>우리 셋 중에 제일 똑똑했다. 체스를 두면 상대가 첫 수를 두기도 전에 몇 수 뒤에 지는지 말했다. 그리고 진짜로 그렇게 졌다.</p>
+      <p>거기엔 이유가 없었다.</p>
+      <ul class="lines">
+        <li>오늘하늘봤어<b>。</b></li>
+        <li>구름이많아서<b>。</b></li>
+        <li>그게왜<b>。</b></li>
+        <li>이건신거래<b>。</b>신게뭐야<b>。</b></li>
+      </ul>
+    </div>
+    <div class="shot" data-gyeol-sink="0.42">
+      <picture><source srcset="assets/img/IMG_3943.webp" type="image/webp"><img src="assets/img/IMG_3943.png" alt="모란" width="960" height="960" loading="lazy"></picture>
+    </div>
+  </section>
+
+  <section class="who sowon">
+    <div class="shot shade">
+      <picture><source srcset="assets/img/IMG_3945.webp" type="image/webp"><img src="assets/img/IMG_3945.png" alt="한소원" width="960" height="960" loading="lazy"></picture>
+    </div>
+    <div class="txt">
+      <h2>한소원</h2>
+      <p class="sub">도화의 친구.</p>
+      <p>착하다. 해 질 녘 정류장에 한 명이 더 서 있으면 고개만 숙이면 되는데, 소원이는 "날 춥죠"까지 붙인다. 귤을 까면 하얀 실을 하나하나 다 뗀다.</p>
+    </div>
+    <ul class="lines">
+      <li>날 춥죠.</li>
+      <li>이거 귤의 와이파이 공유기야.</li>
+      <li>응. 혼자인 귤이 더 달아.</li>
+      <li>디지털 디톡스.</li>
+    </ul>
+  </section>
+
+  <section class="who sion">
+    <div class="shot shade" id="sion">
+      <picture><source srcset="assets/img/IMG_3947.webp" type="image/webp"><img src="assets/img/IMG_3947.png" alt="시온" width="960" height="960" loading="lazy"></picture>
+    </div>
+    <div class="txt">
+      <h2>시온</h2>
+      <p class="sub">가수. 데뷔 9년 차.</p>
+      <p>사진에서도, 영상에서도, 실물로도 스물한 살 언저리로밖에 안 보인다. 팬들은 '안 늙는 언니'라고 부른다. 목소리에 결이 없다. 간을 안 한 흰죽 같은 목소리. 아플 때 넘길 수 있는 유일한 음식.</p>
+      <ul class="lines">
+        <li>나는 이런 데서 길 안 잃거든.</li>
+        <li>할머니 말, 잘 지켰네.</li>
+        <li>하나 둘 셋, 얍?!</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="others">
+    <h2>그 밖의 사람들</h2>
+    <dl>
+      <dt>아빠</dt><dd>질문을 거의 안 한다. 대신 라면에 계란을 하나 더 넣는다. 숫자는 셋까지만 센다.</dd>
+      <dt>반서하</dt><dd>한 번 본 건 전부 기억한다. 잊는 법을 모른다. 레몬 사탕을 받으면 먹지 않고 주머니에 넣는다.</dd>
+      <dt>연무</dt><dd>장례지도사 견습생. 고무장갑을 손가락 끝까지 말아 넣어 접는다.</dd>
+      <dt>장은재</dt><dd>레코드 가게 '회전'의 계산대. 소리를 못 듣는다. 손바닥으로 듣는다. 영수증 뒷면에 말한다.</dd>
+      <dt>도기윤</dt><dd>기상청 예보관. 매일 틀리는 걸 감수하고 내일 날씨를 말한다.</dd>
+    </dl>
+  </section>
+</main>
+<script src="assets/js/gyeol.js"></script>
+<script>
+{
+  const s = document.getElementById('sion');
+  s.addEventListener('click', () => { if (G.mobile) s.classList.toggle('clear'); });
+}
+</script>
+</body>
+</html>

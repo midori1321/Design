@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>
+/* 어느 깊이의 주소에서 열려도 사이트 뿌리에서 파일을 읽도록 */
+(function(){var p=location.pathname,i=p.indexOf('/gyeol/');if(/404\.html$/.test(p)||location.protocol==='file:')return;document.write('<base href="'+(location.protocol==='file:'?'./':(i>=0?p.slice(0,i+7):'/'))+'">');})();
+</script>
+<title>B1 · 결(缺)</title>
+<meta name="claude:search" content="존재하지 않는 주소로 들어왔을 때 나오는 페이지. 학교 복도 끝 게시판에 붙은 공지문 한 장과 계단으로 내려가는 버튼 하나가 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/gyeol.css">
+<style>
+.hall{min-height:100svh;display:grid;place-items:center;padding:100px 20px}
+.board{position:relative;width:min(100%,400px)}
+.board .notice{font-size:17px;text-align:center;padding:42px 26px;margin:0}
+.board .pin{position:absolute;left:calc(50% + 2px);top:-5px;width:9px;height:9px;border-radius:50%;background:#7a7a80;z-index:2}
+.down{display:block;margin:56px auto 0;height:46px;padding:0 22px;background:none;border:1px solid rgba(236,235,230,.28);color:var(--chalk);font:500 15px/1 var(--sans);cursor:pointer}
+.down:hover{border-color:rgba(236,235,230,.65)}
+.ind{position:fixed;top:18px;left:50%;transform:translateX(-50%);font:500 15px/1 var(--sans);color:var(--chalk2);font-variant-numeric:tabular-nums;letter-spacing:.06em;border:1px solid rgba(236,235,230,.14);padding:8px 14px;z-index:5;min-width:52px;text-align:center}
+</style>
+</head>
+<body>
+<p class="ind" id="ind" aria-hidden="true">B1</p>
+<main class="hall">
+  <div>
+    <div class="board">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="notice"><p>이 학교에 3층은 없습니다.</p></div>
+    </div>
+    <button type="button" class="down" id="down">계단으로 내려가기</button>
+  </div>
+</main>
+<script src="assets/js/gyeol.js"></script>
+<script>
+{
+  const ind = document.getElementById('ind');
+  document.getElementById('down').addEventListener('click', () => {
+    const go = () => { location.href = 'index.html'; };
+    ind.textContent = '2';
+    setTimeout(() => { ind.textContent = String(2 + 2); }, 200);
+    setTimeout(() => { ind.textContent = '2'; }, 400);
+    setTimeout(go, 650);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/*
+VOICE   무표정한 공지문과 조용한 소설 지면. 놀래키지 않는다. 조금씩 틀려 있다.
+IDEA    밤의 학교 건물. 엘리베이터 버튼, 게시판 공지, 공책, 영수증 같은 평범한 인쇄물.
+PICTURE 배경 위를 흐르는 희미한 결 실선 몇 가닥, 그리고 네 사람의 그림.
+COLOUR  밤 #0b0b0e 위에 분필색. 결 청록은 실선과 밑줄에만. 인물 색은 아주 적게.
+TYPE    본문 Gowun Batang, 안내문 Pretendard, 모란의 노트 Nanum Gothic Coding, 손글씨 Nanum Pen Script.
+LAYOUT  넓은 여백, 좁은 단. 페이지마다 1~3px 어긋난 것 하나.
+*/
+:root{
+  --night:#0b0b0e;--chalk:#ecebe6;--chalk2:rgba(236,235,230,.62);--chalk3:rgba(236,235,230,.36);
+  --gyeol:#a8e6d6;--fluor:#f4f6f0;--moran:#e8a0b0;--lemon:#f2e27a;--navy:#2c3e7a;--navy-l:#6f84c9;
+  --water:#b9c9ff;--rust:#9c2f2a;
+  --serif:"Gowun Batang","Noto Serif KR",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;
+  --mono:"Nanum Gothic Coding",ui-monospace,monospace;
+  --hand:"Nanum Pen Script","Gowun Batang",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--chalk);font:17px/1.9 var(--serif);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(168,230,214,.45);text-underline-offset:.28em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:rgba(168,230,214,.85)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--gyeol);outline-offset:3px}
+::selection{background:rgba(168,230,214,.22)}
+img{display:block;max-width:100%}
+
+/* 결 캔버스 */
+#gyeol{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,.layer{position:relative;z-index:1}
+
+/* 공통 단 */
+.col{width:min(100% - 40px,31em);margin-inline:auto}
+.page{padding:clamp(88px,14vh,150px) 0 140px}
+.floor-tag{font:500 13px/1 var(--sans);color:var(--chalk3);letter-spacing:.02em;margin:0 0 64px;display:flex;gap:.8em;align-items:baseline}
+.floor-tag b{font-weight:500;color:var(--chalk2)}
+.brk{text-align:center;color:var(--chalk3);margin:2.6em 0;font-family:var(--sans)}
+
+/* ───── 엘리베이터 ───── */
+.lift{position:fixed;left:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;
+  font-family:var(--sans);transition:opacity 1.2s ease}
+.lift[hidden]{display:block;opacity:0;pointer-events:none}
+.lift-disp{display:flex;align-items:center;gap:8px;margin:0 0 22px 2px;font:500 15px/1 var(--sans);color:var(--chalk2);
+  font-variant-numeric:tabular-nums;background:none;border:0;padding:0;cursor:default}
+.lift-disp .arr{font-size:9px;color:var(--chalk3)}
+.lift-disp .num{min-width:1.6em}
+.lift ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.lift li.gap{height:30px}
+.lift a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--chalk3);font-size:13px;line-height:1}
+.lift .btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(236,235,230,.28);display:grid;place-items:center;
+  font:500 12px/1 var(--sans);color:var(--chalk2);font-variant-numeric:tabular-nums;
+  transition:box-shadow .25s ease,border-color .25s ease,color .25s ease}
+/* 반 박자 늦음 */
+.lift a:hover .btn{transition-delay:.15s;border-color:rgba(244,246,240,.75);color:var(--fluor);box-shadow:0 0 0 3px rgba(244,246,240,.06),0 0 14px rgba(244,246,240,.14)}
+.lift a .nm{opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.lift:hover a .nm,.lift a:focus-visible .nm,.lift.open a .nm{opacity:1;transform:none}
+.lift a[aria-current] .btn{border-color:var(--fluor);color:var(--fluor);box-shadow:0 0 12px rgba(244,246,240,.18)}
+.lift a[aria-current] .nm{color:var(--chalk2)}
+.lift .clock{margin:24px 0 0 2px;font:400 12px/1 var(--sans);color:var(--chalk3);font-variant-numeric:tabular-nums;letter-spacing:.06em;position:relative}
+.saw{position:absolute;left:calc(100% + 10px);top:0;white-space:nowrap;color:var(--chalk2);opacity:0;transition:opacity .8s}
+.saw.on{opacity:1}
+@media (max-width:860px){
+  .lift{top:14px;left:14px;transform:none}
+  .lift-disp{cursor:pointer;margin:0;padding:10px 12px;border:1px solid rgba(236,235,230,.16);background:rgba(11,11,14,.8)}
+  .lift ol,.lift .clock{display:none}
+  .lift.open{background:rgba(11,11,14,.96);padding:0 18px 18px 0;border:1px solid rgba(236,235,230,.1)}
+  .lift.open .lift-disp{border-color:transparent}
+  .lift.open ol{display:flex;padding:14px 0 0 12px}
+  .lift.open .clock{display:block;margin-left:14px}
+}
+
+/* ───── 안내문 (형광등 종이) ───── */
+.notice{background:var(--fluor);color:#111;font:400 15px/1.75 var(--sans);padding:22px 24px;border-top:1px solid #111;border-bottom:1px solid #111;
+  transform:rotate(.4deg);box-shadow:0 1px 0 rgba(0,0,0,.4);margin:2.4em 0}
+.notice p{margin:0}
+.notice .t{font-weight:700;text-align:center;margin-bottom:.8em}
+
+/* 플래시 (형광등 깜빡임) */
+#flash{position:fixed;inset:0;background:var(--fluor);opacity:0;pointer-events:none;z-index:90}
+
+/* 레몬 사탕 */
+.lemon{position:fixed;bottom:6px;right:-80px;width:56px;height:34px;z-index:60;cursor:pointer;border:0;background:none;padding:0}
+.lemon svg{width:100%;height:100%;overflow:visible}
+.lemon-say{position:fixed;z-index:61;font:500 14px/1 var(--sans);color:var(--chalk);pointer-events:none;opacity:0;transition:opacity .2s}
+
+/* 깨짐 */
+.crack{position:absolute;pointer-events:none;overflow:visible}
+.crack path{fill:none;stroke:rgba(236,240,255,.55);stroke-width:.7;stroke-linecap:round}
+.crack path.f{stroke:rgba(236,240,255,.28);stroke-width:.5}
+
+/* 둘째 탭 */
+.ghost-tab{letter-spacing:-.01em}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

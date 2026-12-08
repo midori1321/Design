@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>읽기 · 결(缺)</title>
+<meta name="claude:search" content="장편소설 《결(缺)》의 프롤로그와 1장을 읽는 리더 페이지. 좁은 단의 명조 본문, 학교 공지문처럼 기울어 붙은 안내문, 상단의 얇은 진행 막대, 글자 크기와 밤·낮 전환 버튼이 있고 읽은 위치를 기억한다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/gyeol.css">
+<style>
+.reader{font-size:var(--fs,17px)}
+.reader .col{width:min(100% - 40px,31em)}
+.reader p.para{margin:0 0 1.15em;line-height:1.95;text-indent:1em}
+.reader h1{font:400 1.55em/1.3 var(--serif);margin:3.2em 0 2.6em}
+.reader h1:first-of-type{margin-top:0}
+.reader .sec{font:400 13px/1 var(--sans);color:var(--chalk3);text-align:right;margin:3.4em 0 1.8em;min-height:13px}
+.reader .notice{font-size:.88em}
+.reader .notice p{text-indent:0}
+.reader .obs{font:400 .9em/2.3 var(--mono);letter-spacing:-.02em;margin:2.6em 0;color:var(--chalk2)}
+.reader .obs p{margin:0}
+.reader .lyric{border-left:1px solid var(--water);padding-left:1.1em;margin:1.8em 0;color:var(--chalk2)}
+.reader .lyric p{margin:.2em 0}
+.reader .end{width:44px;height:1px;background:var(--chalk3);margin:5em auto 2em}
+
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:rgba(168,230,214,.6);z-index:30}
+#unread{position:fixed;top:10px;right:16px;font:600 12px/1 var(--sans);color:var(--lemon);opacity:.42;z-index:30;pointer-events:none;transition:opacity 2.6s ease}
+#unread.gone{opacity:0}
+.tools{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:30}
+.tools button{width:44px;height:44px;border:1px solid rgba(236,235,230,.22);background:var(--night);color:var(--chalk2);cursor:pointer;display:grid;place-items:center;font:500 15px/1 var(--sans)}
+.tools button:first-child{border-right-width:2px}
+.tools svg{width:16px;height:16px}
+
+/* 낮: 정오의 평평한 흰빛 */
+body.day{--night:#f7f7f2;--chalk:#1b1b1e;--chalk2:rgba(27,27,30,.68);--chalk3:rgba(27,27,30,.4);background:#f7f7f2;color:#1b1b1e;color-scheme:light}
+body.day .notice{box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+body.day #unread{color:#a99318;opacity:.6}
+body.day .lift .btn{border-color:rgba(27,27,30,.28)}
+body.day .lift-disp{background:rgba(247,247,242,.9)}
+body.day .lift.open{background:rgba(247,247,242,.97)}
+body.day .lift a[aria-current] .btn{border-color:#1b1b1e;color:#1b1b1e;box-shadow:none}
+</style>
+</head>
+<body data-floor="5">
+<div id="bar" aria-hidden="true"></div>
+<span id="unread" aria-hidden="true">1</span>
+<main class="page reader">
+  <div class="col">
+    <p class="floor-tag"><b>5</b>읽기</p>
+    <article id="text"></article>
+    <!-- 원고를 불러오지 못했을 때의 문구: TODO: 작가 확인 -->
+  </div>
+</main>
+<div class="tools">
+  <button type="button" id="fs" aria-label="글자 크기">가</button>
+  <button type="button" id="mode" aria-label="밤과 낮"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+</div>
+<script src="assets/js/gyeol.js"></script>
+<script>
+{
+  const art = document.getElementById('text');
+  const SIZES = ['15.5px','17px','18.5px','20px'];
+
+  function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* 원고 마크업 파서 */
+  function parse(src){
+    const out = [], lines = src.replace(/\r/g, '').split('\n');
+    let para = [], box = null, boxLines = [];
+    const flush = () => { if (para.length){ out.push({t:'p', s:para.join(' ')}); para = []; } };
+    for (const raw of lines){
+      const line = raw.replace(/\s+$/, '');
+      if (box){
+        if (line === '[/' + box + ']'){ out.push({t:box, l:boxLines.filter(x => x.trim() !== '')}); box = null; boxLines = []; }
+        else boxLines.push(line);
+        continue;
+      }
+      const m = line.match(/^\[(RULES|OBS|LYRIC)\]$/);
+      if (m){ flush(); box = m[1]; continue; }
+      if (line === '[END]'){ flush(); out.push({t:'end'}); continue; }
+      if (line.startsWith('## ')){ flush(); out.push({t:'sec', s:line.slice(3).trim()}); continue; }
+      if (line.startsWith('# ')){ flush(); out.push({t:'h', s:line.slice(2).trim()}); continue; }
+      if (raw === '　'){ flush(); out.push({t:'brk'}); continue; }
+      if (line.trim() === ''){ flush(); continue; }
+      para.push(line);
+    }
+    flush();
+    return out;
+  }
+
+  function render(blocks){
+    const f = document.createDocumentFragment();
+    for (const b of blocks){
+      let e;
+      if (b.t === 'p') e = el('p', 'para', b.s);
+      else if (b.t === 'h') e = el('h1', '', b.s);
+      else if (b.t === 'sec') e = el('p', 'sec', b.s === '4' ? '' : b.s);
+      else if (b.t === 'brk') e = el('p', 'brk', '＊');
+      else if (b.t === 'end'){ e = el('div', 'end'); e.setAttribute('role', 'separator'); }
+      else if (b.t === 'RULES'){
+        e = el('div', 'notice');
+        b.l.forEach((s, i) => e.appendChild(el('p', (i === 0 && !/^\d+\./.test(s)) ? 't' : '', s)));
+      } else if (b.t === 'OBS'){ e = el('div', 'obs'); b.l.forEach(s => e.appendChild(el('p', '', s))); }
+      else if (b.t === 'LYRIC'){ e = el('div', 'lyric'); b.l.forEach(s => e.appendChild(el('p', '', s))); }
+      if (e) f.appendChild(e);
+    }
+    art.appendChild(f);
+    [...art.children].forEach((c, i) => c.dataset.i = i);
+  }
+
+  /* 글자 크기, 밤/낮 */
+  let fi = G.get('read.fs', 1), day = G.get('read.day', false);
+  const apply = () => {
+    document.querySelector('.reader').style.setProperty('--fs', SIZES[fi]);
+    document.body.classList.toggle('day', day);
+    G.color = day ? '40,120,104' : '168,230,214';
+    G.redraw();
+  };
+  apply();
+  document.getElementById('fs').addEventListener('click', () => { fi = (fi + 1) % SIZES.length; G.set('read.fs', fi); apply(); });
+  document.getElementById('mode').addEventListener('click', () => { day = !day; G.set('read.day', day); apply(); });
+
+  /* 아무도 모르게 있던 1 */
+  const one = document.getElementById('unread');
+  if (G.get('read.one', true) === false) one.remove();
+
+  const bar = document.getElementById('bar');
+  let saveT;
+  function onScroll(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    clearTimeout(saveT);
+    saveT = setTimeout(() => {
+      const kids = art.children;
+      for (let i = 0; i < kids.length; i++) if (kids[i].getBoundingClientRect().bottom > 90){ G.set('read.at', i); break; }
+    }, 300);
+  }
+
+  Promise.all(['assets/content/prologue.txt', 'assets/content/ch1.txt'].map(u => fetch(u).then(r => { if (!r.ok) throw 0; return r.text(); })))
+    .then(([a, b]) => {
+      render(parse(a));
+      render(parse(b));
+      const at = G.get('read.at', 0), t = art.children[at];
+      if (at > 0 && t) t.scrollIntoView({block:'start'});
+      addEventListener('scroll', onScroll, {passive:true}); onScroll();
+      const last = [...art.querySelectorAll('p.para')].find(p => p.textContent === '답장 옆에 1이 없었다.');
+      if (last && one.isConnected){
+        const io = new IntersectionObserver(es => {
+          if (es.some(x => x.isIntersecting)){ one.classList.add('gone'); G.set('read.one', false); io.disconnect(); }
+        }, {threshold:1});
+        io.observe(last);
+      }
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>
