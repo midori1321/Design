@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>결(缺)</title>
+<meta name="claude:search" content="장편 미스터리 소설 결(缺)의 소개 웹사이트이자 온라인 리더. 밤하늘에 흐르는 결과 지워지는 별이 깔린 첫 화면, 네 주요 인물, 야간 자율학습 이용 수칙과 관찰 기록을 보고, 프롤로그부터 에필로그까지 22개 장을 바로 읽을 수 있다. 어둡고 괴이한 아방가르드 북 사이트, 웹소설 뷰어.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="assets/gyeol.css">
+</head>
+<body>
+
+<div class="site">
+<header class="nav" id="nav">
+  <a class="logo" href="#top" data-top>결<small>缺</small></a>
+  <nav class="links" aria-label="섹션">
+    <a href="#about">소개</a><a href="#cast">인물</a><a href="#rules">수칙</a><a href="#log">관찰 기록</a><a href="#sky">하늘</a><a href="#toc">목차</a>
+  </nav>
+  <a class="cta" href="#read" id="navRead">읽기</a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="결(缺)">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="cursor" id="hole" aria-hidden="true"></div>
+
+  <div class="title">
+    <p class="by">유진성 장편소설</p>
+    <h1 class="mark" aria-label="결, 缺"><span class="k" aria-hidden="true"><i>결</i><i>결</i><i>결</i></span><span class="han" aria-hidden="true">缺</span></h1>
+    <p class="sub">결핍할 때의 결, 물결 할 때의 결.<br><b>모자란 게 흐르는 길.</b></p>
+    <div class="acts">
+      <a class="cta solid" href="#pro">프롤로그부터 읽기</a>
+      <a class="cta" href="#read" id="resume" hidden>이어 읽기</a>
+    </div>
+  </div>
+
+  <aside class="chat" aria-label="메시지">
+    <div class="who"><span class="av" aria-hidden="true"></span>모란</div>
+    <div class="bub"><p>오늘 하늘 봤어?</p><small><span class="one" id="one">1</span>오후 11:00</small></div>
+    <div id="thread"></div>
+    <form class="reply" id="reply" autocomplete="off">
+      <label class="sr" for="replyIn" style="position:absolute;left:-9999px">답장</label>
+      <input id="replyIn" maxlength="40" placeholder="나중에 답해야지.">
+      <button aria-label="전송">↑</button>
+    </form>
+    <p class="note" id="note"></p>
+  </aside>
+
+  <div class="ticker" aria-hidden="true"><span>이 나라 공기에는 교과서에 없는 게 0.03퍼센트쯤 섞여 있다. · 어른들은 공기가 달라졌다고 하고, 무당은 서슬이 섰다고 하고, 과학 선생님은 "시험에 안 나와"라고 한다. · 다들 뭔가 있다는 건 안다. 본 사람이 없을 뿐이다. · 나는 본다.</span></div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="h2">끄는 스위치는 없다.</h2>
+      <div class="lede">
+        <p>유도화, 열일곱 살. 쇠에도, 콘크리트에도, 사람한테도 흐르는 <b>결</b>이 보인다. 장작에 도끼를 넣듯 그 결을 따라 그으면 무엇이든 갈라진다. 15센티 플라스틱 자로도.</p>
+        <p>대신 벤 만큼 정확히 뼈로 돌아온다. 손목에서 한 번, 팔뚝 가운데서 한 번, 팔꿈치에서 한 번. 다행히 빨리 붙는다. 불행히도 아픈 건 그대로다.</p>
+        <p>작년 겨울, 기말고사가 끝난 날 정오. 셋 중 제일 똑똑했던 모란이 운동장으로 떨어졌다. 해가 정면에 있었는데, 그림자는 끝까지 생기지 않았다.</p>
+        <p>1주기를 앞둔 밤 열한 시, 이 학교에 없는 종이 울리고 복도가 길어진다. 잃은 자리에 결이 너무 짙게 감기면 그 안에 방이 생긴다. 도화는 그걸 <b>안쪽</b>이라고 부른다.</p>
+      </div>
+    </div>
+    <ol class="ev" aria-label="단서">
+      <li><b>0.03%</b><span>이 나라 공기에 섞인, 교과서에 없는 것</span></li>
+      <li><b>15cm</b><span>학교에 칼을 들고 다니면 안 되니까, 플라스틱 자</span></li>
+      <li><b>23:00</b><span>소원이가 매일 밤 시계를 보는 시각</span></li>
+      <li><b>12:04:11</b><span>모란이 떨어진 시각. 그림자 없음</span></li>
+      <li><b>셋</b><span>아빠는 셋까지만 센다</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band cast" id="cast">
+  <div class="wrap">
+    <div class="cast-head">
+      <h2 class="h2">원래는 셋이었다.</h2>
+      <p>그리고 결이 없는 목소리가 하나. 사진에 손을 올리면 결이 읽힌다.</p>
+    </div>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="band rules" id="rules">
+  <div class="wrap">
+    <div class="board">
+      <h3>야간 자율학습 이용 수칙</h3>
+      <p class="q">다음 중 적절하지 않은 것을 고르시오.</p>
+      <ol id="ruleList"></ol>
+    </div>
+    <div class="rules-side">
+      <h2 class="h2">지키면 살고 어기면 죽는, 그런 단순한 종류가 아니다.</h2>
+      <p>안쪽의 규칙은 수능 국어랑 비슷하다. 진짜 규칙 사이에 가짜가 섞여 있고, 가짜를 지키면 노래가 영원히 안 끝난다.</p>
+      <p>안내문에 손바닥을 대 보았다. 종이에도, 글씨에도, 압정에도 결이 없었다.</p>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band log" id="log">
+  <div class="wrap">
+    <div class="crt" id="crt">
+      <h3>관찰 기록 · 1</h3>
+      <p>피험체오른팔골절1회。자로창문을닫음。예상과같음。</p>
+      <p>피험체의아버지는여전히셋까지만셈。</p>
+      <p>피험체가청각이없는개체와웃음。이유는모름。</p>
+      <p>피험체가손을부러뜨려생각을멈춤。그방법을어디서배웠는지모름。</p>
+      <p>오늘구름이많음。</p>
+    </div>
+    <div>
+      <h2 class="h2">누군가 보고 있다.</h2>
+      <p class="lede">띄어쓰기도, 마침표도 없이. 장과 장 사이에 세 번, 누군가의 기록이 끼어든다. 창문은 그 누군가의 눈이다. 열려 있는 창문은 창문이 아니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sky band" id="sky">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="crack" aria-hidden="true"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="sky-box">
+    <h2 class="h2">하늘을 보지 마십시오.</h2>
+    <p>끝까지 보면 그게 무엇인지 알 수 있을 것 같았다. 그게 어디에 닿는지, 닿으면 무슨 일이 일어나는지.</p>
+    <button class="cta hold" id="hold" type="button">누르고 있는 동안 하늘 보기</button>
+  </div>
+</section>
+
+<section class="band toc" id="toc">
+  <div class="wrap">
+    <div class="toc-pic" role="img" aria-label="계단 위의 구름"><span>옥상</span></div>
+    <div>
+      <h2 class="h2">목차</h2>
+      <p class="lede" id="tocLede">프롤로그와 열두 장, 다섯 개의 막간, 세 번의 관찰 기록, 그리고 에필로그. 아직 읽지 않은 장에는 1이 남아 있다.</p>
+      <ol class="list" id="list"></ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="big" aria-hidden="true">缺</div>
+    <p>결(缺) · 유진성 장편소설<br>2026. 인물 일러스트와 하늘 사진은 레퍼런스 이미지입니다.</p>
+    <a class="cta" href="#read">읽기</a>
+  </div>
+</footer>
+</div>
+
+<div class="reader" id="reader">
+  <div class="prog" id="prog"></div>
+  <header class="bar" id="bar">
+    <a class="logo" href="#top" data-top aria-label="소개로">결<small>缺</small></a>
+    <span class="where" id="where"></span>
+    <button class="ib" id="fsDown" aria-label="글자 작게">가−</button>
+    <button class="ib" id="fsUp" aria-label="글자 크게">가+</button>
+    <button class="ib" id="mode" aria-label="읽기 배경 바꾸기">종이</button>
+    <button class="ib" id="tocBtn" aria-expanded="false" aria-controls="drawer">목차</button>
+  </header>
+  <article class="page">
+    <p class="ch-no" id="chNo"></p>
+    <h1 class="ch-name" id="chName"></h1>
+    <svg class="ch-rule" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C60 2 110 26 170 14 S290 3 350 14 S470 26 530 12 S590 10 600 14" fill="none" stroke="currentColor" stroke-width="1"/><path d="M0 18 C70 8 120 28 190 17 S300 8 360 18 S480 27 540 16 S590 15 600 18" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/></svg>
+    <div class="txt" id="txt"></div>
+  </article>
+  <nav class="pager" id="pager" aria-label="장 이동"></nav>
+  <aside class="drawer" id="drawer" aria-label="목차">
+    <button class="ib x" id="drawerX" aria-label="닫기">✕</button>
+    <div id="drawerList"></div>
+  </aside>
+</div>
+
+<script src="assets/book.js"></script>
+<script src="assets/gyeol.js"></script>
+</body>
+</html>
